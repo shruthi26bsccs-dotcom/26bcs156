@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [98cf0d7] - 2026-12-31 15:00:51 IST
+
+- **Progression**: `a1769bd` --> `b6bf797` --> `98cf0d7`
+- **Old Commit Hash**: `a1769bd`
+- **New Commit Hash**: `98cf0d7`
+- **Timestamp (IST)**: `2026-12-31 15:00:51 IST`
+- **Commit Message**: `file details`
+
+### Progression Summary
+Staged and committed the updated keylogger session logs `setup/keylogger/Windows/logs/2026-12-31__14-53-11.log` and `2026-12-31__15-00-00.log`.
+In the working tree, `Source-Code/lib/services/device_file_service.dart` was updated to store and safely parse file metadata (`name`, `type`, `sizeBytes`, `createdDate`, `modifiedDate`, and `path`).
+All template dependencies remain unchanged.
+
+### Keylogger Report
+Two keylogger log files were staged: `setup/keylogger/Windows/logs/2026-12-31__14-53-11.log` (2 insertions, 1 deletion, 430 bytes) and `2026-12-31__15-00-00.log` (empty at staging time).
+They capture the Windows session activity leading up to the file details commit.
+No application source files were staged in this checkpoint.
+The working tree update to `device_file_service.dart` remains unstaged for a future commit if desired.
+
+---
+
 ## [a1769bd] - 2026-12-31 14:58:51 IST
 
 - **Progression**: `1c45b33` --> `7776733` --> `a1769bd`
