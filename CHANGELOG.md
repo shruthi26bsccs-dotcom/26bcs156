@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [6d6176d] - 2026-12-31 15:20:06 IST
+
+- **Progression**: `e9ef480` --> `dd0d8f6` --> `6d6176d`
+- **Old Commit Hash**: `e9ef480`
+- **New Commit Hash**: `6d6176d`
+- **Timestamp (IST)**: `2026-12-31 15:20:06 IST`
+- **Commit Message**: `Filters`
+
+### Progression Summary
+Added `Source-Code/lib/models/search_filter_options.dart` with combined filter support for file type, folder, date range, size range, and category.
+Committed `Source-Code/lib/screens/search_results_screen.dart` displaying ranked results with relevance percentages, highlighted matches, sort options, and filter chips.
+All template dependencies remain unchanged.
+
+### Keylogger Report
+The newest log file is `setup/keylogger/Windows/logs/2026-12-31__15-00-00.log` (1702 bytes, last updated at 3:20:05 PM IST).
+It captures the current Windows session activity leading up to the Filters commit.
+The staged diff includes 2 insertions and 1 deletion from that log file alongside the new filter model and search results screen (422 insertions, 1 deletion total).
+All changes stay strictly within the SecondBrain Search feature scope.
+
+---
+
 ## [e9ef480] - 2026-12-31 15:17:11 IST
 
 - **Progression**: `221b821` --> `67c7241` --> `e9ef480`
