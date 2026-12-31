@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [0ef1b54] - 2026-12-31 12:45:04 IST
+
+- **Progression**: `308e374` --> `fc93680` --> `0ef1b54`
+- **Old Commit Hash**: `308e374`
+- **New Commit Hash**: `0ef1b54`
+- **Timestamp (IST)**: `2026-12-31 12:45:04 IST`
+- **Commit Message**: `project setup`
+
+### Progression Summary
+Staged and committed the initial session keylogger log file `setup/keylogger/Windows/logs/2026-12-31__12-26-39.log` with 7 new lines.
+Kept the existing college Flutter template (`rainwater_calculator`), folder structure, and dependencies unchanged.
+Recorded the project setup baseline checkpoint before starting Second Brain Search development.
+
+### Keylogger Report
+The newest log file is `setup/keylogger/Windows/logs/2026-12-31__12-26-39.log` (1005 bytes, last updated at 12:44:11 PM IST).
+It captures the current Windows session activity leading up to the project setup commit.
+The staged diff adds 7 lines from that log file with no edits to application source files.
+All template configuration and settings remain untouched.
+
+---
+
 ## [308e374] - 2026-12-31 12:34:12 IST
 
 - **Progression**: `4bd968c` --> `308e374`
