@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [0c72c84] - 2026-12-31 15:03:05 IST
+
+- **Progression**: `98cf0d7` --> `c131692` --> `0c72c84`
+- **Old Commit Hash**: `98cf0d7`
+- **New Commit Hash**: `0c72c84`
+- **Timestamp (IST)**: `2026-12-31 15:03:05 IST`
+- **Commit Message**: `Read document text`
+
+### Progression Summary
+Added `Source-Code/lib/services/text_extraction_service.dart` for local text extraction from PDF, TXT, DOC, DOCX, and Markdown files.
+Handled empty, damaged, password-protected, and unsupported files gracefully via `TextExtractionResult` without crashing.
+Also committed the defensive file metadata updates in `Source-Code/lib/services/device_file_service.dart`.
+
+### Keylogger Report
+The newest log file is `setup/keylogger/Windows/logs/2026-12-31__15-00-00.log` (640 bytes, last updated at 3:03:05 PM IST).
+It captures the current Windows session activity leading up to the Read document text commit.
+The staged diff includes 5 new lines from that log file alongside the two service files (285 insertions, 18 deletions).
+All template dependencies remain unchanged.
+
+---
+
 ## [98cf0d7] - 2026-12-31 15:00:51 IST
 
 - **Progression**: `a1769bd` --> `b6bf797` --> `98cf0d7`
