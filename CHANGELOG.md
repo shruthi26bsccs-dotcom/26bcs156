@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [221b821] - 2026-12-31 15:15:04 IST
+
+- **Progression**: `2aa1c91` --> `10611a2` --> `221b821`
+- **Old Commit Hash**: `2aa1c91`
+- **New Commit Hash**: `221b821`
+- **Timestamp (IST)**: `2026-12-31 15:15:04 IST`
+- **Commit Message**: `Combined search`
+
+### Progression Summary
+Staged and committed `Source-Code/lib/services/local_semantic_search.dart` implementing lightweight on-device semantic embeddings and cosine similarity.
+In the working tree, `Source-Code/lib/services/hybrid_search_service.dart` was created to combine keyword search, file details, natural-language parsing, and semantic matching.
+All template dependencies remain unchanged and no cloud AI services are used.
+
+### Keylogger Report
+The newest log file is `setup/keylogger/Windows/logs/2026-12-31__15-00-00.log` (1585 bytes, last updated at 3:14:54 PM IST).
+It captures the current Windows session activity leading up to the Combined search commit.
+The staged diff includes 2 new lines from that log file alongside `local_semantic_search.dart` (129 insertions total).
+The newly created `hybrid_search_service.dart` remains untracked in the working tree for a future commit if desired.
+
+---
+
 ## [2aa1c91] - 2026-12-31 15:13:06 IST
 
 - **Progression**: `2e66e2b` --> `5eaccc6` --> `2aa1c91`
