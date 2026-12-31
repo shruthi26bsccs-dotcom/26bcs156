@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [2e66e2b] - 2026-12-31 15:11:06 IST
+
+- **Progression**: `7339b4e` --> `c94b065` --> `2e66e2b`
+- **Old Commit Hash**: `7339b4e`
+- **New Commit Hash**: `2e66e2b`
+- **Timestamp (IST)**: `2026-12-31 15:11:06 IST`
+- **Commit Message**: `Natural-language search`
+
+### Progression Summary
+Added `Source-Code/lib/services/natural_query_parser.dart` to parse everyday-language queries into keywords, date hints, and supported file types.
+Committed the updated `Source-Code/lib/screens/search_files_screen.dart` with highlighted match rendering across file names, text snippets, and metadata.
+All template dependencies remain unchanged.
+
+### Keylogger Report
+The newest log file is `setup/keylogger/Windows/logs/2026-12-31__15-00-00.log` (1239 bytes, last updated at 3:11:06 PM IST).
+It captures the current Windows session activity leading up to the Natural-language search commit.
+The staged diff includes 2 new lines from that log file alongside the parser and updated search screen (245 insertions, 16 deletions).
+All changes stay strictly within the SecondBrain Search feature scope.
+
+---
+
 ## [7339b4e] - 2026-12-31 15:09:15 IST
 
 - **Progression**: `c60f4dc` --> `0b4af41` --> `7339b4e`
