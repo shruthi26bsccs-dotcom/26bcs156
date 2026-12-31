@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [7ab95bd] - 2026-12-31 15:33:19 IST
+
+- **Progression**: `c269e1f` --> `d245c18` --> `7ab95bd`
+- **Old Commit Hash**: `c269e1f`
+- **New Commit Hash**: `7ab95bd`
+- **Timestamp (IST)**: `2026-12-31 15:33:19 IST`
+- **Commit Message**: `Settings`
+
+### Progression Summary
+Updated `Source-Code/lib/screens/settings_screen.dart` with settings for permitted folders, auto-check indexing toggle, storage information, and search history count.
+Added Rebuild Index (`FolderSyncService.manualReindex()`) and Clear Local Index actions with confirmation dialogs.
+Guaranteed that original device files are never deleted when clearing or rebuilding the local index.
+
+### Keylogger Report
+The newest log file is `setup/keylogger/Windows/logs/2026-12-31__15-00-00.log` (2182 bytes, last updated at 3:32:39 PM IST).
+It captures the current Windows session activity leading up to the Settings commit.
+The staged diff includes 6 new lines from that log file alongside the updated `settings_screen.dart` (153 insertions, 54 deletions).
+All template dependencies remain unchanged.
+
+---
+
 ## [c269e1f] - 2026-12-31 15:30:26 IST
 
 - **Progression**: `cfc9790` --> `a9b1800` --> `c269e1f`
