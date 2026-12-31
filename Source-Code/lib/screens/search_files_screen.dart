@@ -40,15 +40,60 @@ class _SearchFilesScreenState extends State<SearchFilesScreen> {
       return file.title.toLowerCase().contains(q) ||
           file.folder.toLowerCase().contains(q) ||
           file.type.toLowerCase().contains(q) ||
+          file.sizeLabel.toLowerCase().contains(q) ||
+          file.modifiedDate.toLowerCase().contains(q) ||
           file.snippet.toLowerCase().contains(q) ||
           file.tags.any((t) => t.toLowerCase().contains(q));
     }).toList();
+  }
+
+  TextSpan _highlightText(
+    String source,
+    String query,
+    TextStyle baseStyle,
+    Color highlightBg,
+    Color highlightFg,
+  ) {
+    final q = query.trim();
+    if (q.isEmpty) return TextSpan(text: source, style: baseStyle);
+
+    final lowerSource = source.toLowerCase();
+    final lowerQuery = q.toLowerCase();
+    final spans = <TextSpan>[];
+    int start = 0;
+
+    while (true) {
+      final index = lowerSource.indexOf(lowerQuery, start);
+      if (index < 0) {
+        spans.add(TextSpan(text: source.substring(start), style: baseStyle));
+        break;
+      }
+      if (index > start) {
+        spans.add(
+          TextSpan(text: source.substring(start, index), style: baseStyle),
+        );
+      }
+      spans.add(
+        TextSpan(
+          text: source.substring(index, index + q.length),
+          style: baseStyle.copyWith(
+            backgroundColor: highlightBg,
+            color: highlightFg,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+      );
+      start = index + q.length;
+    }
+
+    return TextSpan(children: spans);
   }
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
+    final query = _queryController.text;
     final results = _results;
 
     return Scaffold(
@@ -61,9 +106,9 @@ class _SearchFilesScreenState extends State<SearchFilesScreen> {
               controller: _queryController,
               onChanged: (_) => setState(() {}),
               decoration: InputDecoration(
-                hintText: 'Search PDF, TXT, DOC, DOCX, or Markdown...',
+                hintText: 'Search file names, text, type, size, or date...',
                 prefixIcon: const Icon(Icons.search),
-                suffixIcon: _queryController.text.isEmpty
+                suffixIcon: query.isEmpty
                     ? null
                     : IconButton(
                         tooltip: 'Clear search',
@@ -129,33 +174,60 @@ class _SearchFilesScreenState extends State<SearchFilesScreen> {
                         final iconColor = file.isSupported
                             ? colors.primary
                             : colors.error;
+                        final snippetText = file.isSupported
+                            ? file.snippet
+                            : 'Unsupported file (.${file.extension}). Only PDF, TXT, DOC, DOCX, and Markdown files are indexed.';
+                        final metaText =
+                            '${file.type} • ${file.sizeLabel} • Modified ${file.modifiedDate} • ${file.folder}';
+
                         return Card(
                           child: ListTile(
                             leading: Icon(file.icon, color: iconColor),
-                            title: Text(
-                              file.title,
+                            title: RichText(
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style: theme.textTheme.titleMedium,
+                              text: _highlightText(
+                                file.title,
+                                query,
+                                theme.textTheme.titleMedium ?? const TextStyle(),
+                                colors.tertiaryContainer,
+                                colors.onTertiaryContainer,
+                              ),
                             ),
                             subtitle: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text(
-                                  file.isSupported
-                                      ? file.snippet
-                                      : 'Unsupported file (.${file.extension}). Only PDF, TXT, DOC, DOCX, and Markdown files are indexed.',
+                                RichText(
                                   maxLines: 2,
                                   overflow: TextOverflow.ellipsis,
-                                  style: file.isSupported
-                                      ? null
-                                      : TextStyle(color: colors.error),
+                                  text: _highlightText(
+                                    snippetText,
+                                    query,
+                                    (theme.textTheme.bodyMedium ??
+                                            const TextStyle())
+                                        .copyWith(
+                                      color: file.isSupported
+                                          ? colors.onSurface
+                                          : colors.error,
+                                    ),
+                                    colors.tertiaryContainer,
+                                    colors.onTertiaryContainer,
+                                  ),
                                 ),
                                 const SizedBox(height: 4),
-                                Text(
-                                  '${file.type} • ${file.sizeLabel} • Modified ${file.modifiedDate}',
-                                  style: theme.textTheme.bodySmall?.copyWith(
-                                    color: colors.onSurfaceVariant,
+                                RichText(
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  text: _highlightText(
+                                    metaText,
+                                    query,
+                                    (theme.textTheme.bodySmall ??
+                                            const TextStyle())
+                                        .copyWith(
+                                      color: colors.onSurfaceVariant,
+                                    ),
+                                    colors.tertiaryContainer,
+                                    colors.onTertiaryContainer,
                                   ),
                                 ),
                               ],
