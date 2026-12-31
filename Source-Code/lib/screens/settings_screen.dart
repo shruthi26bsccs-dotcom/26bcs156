@@ -1,12 +1,15 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
+import '../services/device_file_service.dart';
+import '../services/folder_sync_service.dart';
 import '../services/local_index_database.dart';
 import '../services/user_activity_service.dart';
 import '../theme/app_tokens.dart';
 import '../widgets/responsive_container.dart';
 
-/// Privacy-first Settings screen explaining on-device data protection
-/// and providing local data management controls.
+/// Privacy-first Settings screen covering folders, indexing, storage info,
+/// search history, and safe index management.
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
 
@@ -15,10 +18,19 @@ class SettingsScreen extends StatefulWidget {
 }
 
 class _SettingsScreenState extends State<SettingsScreen> {
-  final LocalIndexDatabase _database = LocalIndexDatabase();
-  final UserActivityService _activityService = UserActivityService();
+  static const String _autoIndexKey = 'secondbrain_auto_index_v1';
 
+  final LocalIndexDatabase _database = LocalIndexDatabase();
+  final DeviceFileService _deviceFileService = DeviceFileService();
+  final UserActivityService _activityService = UserActivityService();
+  final FolderSyncService _folderSyncService = FolderSyncService();
+
+  bool _autoIndex = true;
+  bool _isRebuilding = false;
+  int _folderCount = 0;
   int _indexedCount = 0;
+  int _searchHistoryCount = 0;
+  int _storageBytes = 0;
 
   @override
   void initState() {
@@ -27,13 +39,83 @@ class _SettingsScreenState extends State<SettingsScreen> {
   }
 
   Future<void> _loadStats() async {
-    final result = await _database.getAllRecords();
+    final prefs = await SharedPreferences.getInstance();
+    final autoIndex = prefs.getBool(_autoIndexKey) ?? true;
+    final selections = await _deviceFileService.loadSelections();
+    final recordsResult = await _database.getAllRecords();
+    final records = recordsResult.data ?? [];
+    final searches = await _activityService.getRecentSearches();
+
+    int totalBytes = 0;
+    for (final r in records) {
+      totalBytes += r.extractedText.length + r.name.length + r.path.length;
+    }
+
     if (!mounted) return;
-    setState(() => _indexedCount = result.data?.length ?? 0);
+    setState(() {
+      _autoIndex = autoIndex;
+      _folderCount = selections.where((s) => s.isFolder).length;
+      _indexedCount = records.length;
+      _searchHistoryCount = searches.length;
+      _storageBytes = totalBytes;
+    });
   }
 
-  Future<void> _clearSearchHistory() async {
+  String get _storageLabel {
+    if (_storageBytes < 1024) return '$_storageBytes B';
+    if (_storageBytes < 1024 * 1024) {
+      return '${(_storageBytes / 1024).toStringAsFixed(1)} KB';
+    }
+    return '${(_storageBytes / (1024 * 1024)).toStringAsFixed(1)} MB';
+  }
+
+  Future<void> _toggleAutoIndex(bool value) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool(_autoIndexKey, value);
+    if (!mounted) return;
+    setState(() => _autoIndex = value);
+  }
+
+  Future<void> _rebuildIndex() async {
+    setState(() => _isRebuilding = true);
+    final report = await _folderSyncService.manualReindex();
+    await _loadStats();
+    if (!mounted) return;
+    setState(() => _isRebuilding = false);
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          'Re-index complete: ${report.total} scanned, '
+          '${report.added} added, ${report.updated} updated, '
+          '${report.deleted} removed.',
+        ),
+      ),
+    );
+  }
+
+  Future<void> _confirmClearSearchHistory() async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Clear Search History?'),
+        content: const Text(
+          'This removes your saved recent search queries from this device.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(context).pop(true),
+            child: const Text('Clear'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true) return;
     await _activityService.clearRecentSearches();
+    await _loadStats();
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(content: Text('Recent search history cleared locally.')),
@@ -47,7 +129,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         title: const Text('Clear Local Index?'),
         content: const Text(
           'This removes all indexed text, metadata, and local records from this device. '
-          'Your original files will NOT be deleted.',
+          'Your original files will NEVER be deleted.',
         ),
         actions: [
           TextButton(
@@ -110,8 +192,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     const SizedBox(height: AppTokens.spaceMD),
                     Text(
                       'All file contents, extracted text, metadata, and semantic embeddings '
-                      'are created and stored exclusively on this device. '
-                      'SecondBrain Search makes no cloud uploads and uses no external AI APIs.',
+                      'are stored exclusively on this device. No cloud uploads or external AI APIs.',
                       style: theme.textTheme.bodyMedium?.copyWith(
                         color: colors.onPrimaryContainer,
                       ),
@@ -122,43 +203,77 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
             const SizedBox(height: AppTokens.spaceLG),
 
-            Text('Privacy Guarantees', style: theme.textTheme.titleLarge),
+            // Folders & Indexing
+            Text('Folders & Indexing', style: theme.textTheme.titleLarge),
             const SizedBox(height: AppTokens.spaceSM),
-            const _PrivacyTile(
-              icon: Icons.cloud_off_outlined,
-              title: 'No Cloud Uploads',
-              subtitle: 'Your documents and extracted text never leave your device.',
+            Card(
+              child: ListTile(
+                leading: Icon(Icons.folder_outlined, color: colors.primary),
+                title: const Text('Permitted Folders'),
+                subtitle: Text(
+                  '$_folderCount folder${_folderCount == 1 ? '' : 's'} selected on device',
+                ),
+              ),
             ),
             const SizedBox(height: AppTokens.spaceSM),
-            const _PrivacyTile(
-              icon: Icons.memory_outlined,
-              title: 'Local Embeddings Only',
-              subtitle: 'Semantic search runs offline with zero external AI API calls.',
-            ),
-            const SizedBox(height: AppTokens.spaceSM),
-            const _PrivacyTile(
-              icon: Icons.lock_outline,
-              title: 'Original Files Stay Untouched',
-              subtitle: 'Clearing the index never deletes or modifies your actual files.',
+            Card(
+              child: SwitchListTile(
+                secondary: Icon(Icons.autorenew, color: colors.primary),
+                title: const Text('Auto-Check for Changes'),
+                subtitle: const Text(
+                  'Detect added, changed, renamed, or deleted files',
+                ),
+                value: _autoIndex,
+                onChanged: _toggleAutoIndex,
+              ),
             ),
             const SizedBox(height: AppTokens.spaceLG),
 
-            Text('Local Data Management', style: theme.textTheme.titleLarge),
+            // Storage Information
+            Text('Storage Information', style: theme.textTheme.titleLarge),
             const SizedBox(height: AppTokens.spaceSM),
             Card(
               child: ListTile(
                 leading: Icon(Icons.storage_outlined, color: colors.primary),
-                title: const Text('Indexed Local Records'),
-                subtitle: Text('$_indexedCount record${_indexedCount == 1 ? '' : 's'} stored on device'),
+                title: const Text('Local Index Storage'),
+                subtitle: Text(
+                  '$_indexedCount record${_indexedCount == 1 ? '' : 's'} • $_storageLabel estimated text',
+                ),
+              ),
+            ),
+            const SizedBox(height: AppTokens.spaceLG),
+
+            // Search History & Index Management
+            Text('History & Index Management', style: theme.textTheme.titleLarge),
+            const SizedBox(height: AppTokens.spaceSM),
+            Card(
+              child: ListTile(
+                leading: Icon(Icons.history_toggle_off, color: colors.primary),
+                title: const Text('Clear Search History'),
+                subtitle: Text(
+                  '$_searchHistoryCount saved recent search${_searchHistoryCount == 1 ? '' : 'es'}',
+                ),
+                onTap: _confirmClearSearchHistory,
               ),
             ),
             const SizedBox(height: AppTokens.spaceSM),
             Card(
               child: ListTile(
-                leading: Icon(Icons.history_toggle_off, color: colors.primary),
-                title: const Text('Clear Recent Searches'),
-                subtitle: const Text('Removes saved search queries from this device'),
-                onTap: _clearSearchHistory,
+                leading: Icon(Icons.refresh, color: colors.primary),
+                title: const Text('Rebuild Index'),
+                subtitle: Text(
+                  _isRebuilding
+                      ? 'Re-indexing permitted folders locally...'
+                      : 'Scans permitted folders and refreshes all records',
+                ),
+                trailing: _isRebuilding
+                    ? const SizedBox(
+                        width: 20,
+                        height: 20,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : null,
+                onTap: _isRebuilding ? null : _rebuildIndex,
               ),
             ),
             const SizedBox(height: AppTokens.spaceSM),
@@ -169,36 +284,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   'Clear Local Index',
                   style: TextStyle(color: colors.error),
                 ),
-                subtitle: const Text('Resets indexed metadata and text locally'),
+                subtitle: const Text(
+                  'Removes indexed data only — original files are never deleted',
+                ),
                 onTap: _confirmResetIndex,
               ),
             ),
           ],
         ),
-      ),
-    );
-  }
-}
-
-class _PrivacyTile extends StatelessWidget {
-  const _PrivacyTile({
-    required this.icon,
-    required this.title,
-    required this.subtitle,
-  });
-
-  final IconData icon;
-  final String title;
-  final String subtitle;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
-    return Card(
-      child: ListTile(
-        leading: Icon(icon, color: colors.primary),
-        title: Text(title, style: Theme.of(context).textTheme.titleMedium),
-        subtitle: Text(subtitle),
       ),
     );
   }
