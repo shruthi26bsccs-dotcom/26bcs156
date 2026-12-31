@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [fbd01f0] - 2026-12-31 15:22:15 IST
+
+- **Progression**: `6d6176d` --> `55c23bd` --> `fbd01f0`
+- **Old Commit Hash**: `6d6176d`
+- **New Commit Hash**: `fbd01f0`
+- **Timestamp (IST)**: `2026-12-31 15:22:15 IST`
+- **Commit Message**: `File preview`
+
+### Progression Summary
+Added `Source-Code/lib/screens/document_preview_screen.dart` for previewing supported documents and reading extracted text inside the app.
+Included a metadata header card (name, type, size, location, modified date, tags) and a selectable text reader.
+Handled unsupported files clearly and provided an action to open the original file on the device.
+
+### Keylogger Report
+The newest log file is `setup/keylogger/Windows/logs/2026-12-31__15-00-00.log` (1743 bytes, last updated at 3:22:15 PM IST).
+It captures the current Windows session activity leading up to the File preview commit.
+The staged diff includes 2 new lines from that log file alongside `document_preview_screen.dart` (178 insertions total).
+All template dependencies remain unchanged.
+
+---
+
 ## [6d6176d] - 2026-12-31 15:20:06 IST
 
 - **Progression**: `e9ef480` --> `dd0d8f6` --> `6d6176d`
