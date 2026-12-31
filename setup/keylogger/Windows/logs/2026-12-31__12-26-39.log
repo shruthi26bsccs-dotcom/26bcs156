@@ -26,3 +26,5 @@ git_push
 git_add
 git_add_.
 /commitco[BACKSPACE][BACKSPACE][RSHIFT]'app_configuration[RSHIFT]'
+git_add_.
+/co,
