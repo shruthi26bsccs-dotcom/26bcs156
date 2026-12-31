@@ -1,40 +1,31 @@
-# <App Name>
+# SecondBrain Search
 
-> **Chest No:** `<Chest Number>`  
-> **Platform:** Android (Flutter)  
-> **Latest Release:** `v1.0.0` — `apk/<AppName>.apk`  
-> **Status:** `<Completed / Prototype / In Progress>`
+> **Category:** Personal Productivity  
+> **Platform:** Android & Web (Flutter)  
+> **Latest Release:** `v1.0.0`  
+> **Status:** In Progress / Prototype
 
 ---
 
 ## Description
 
-<!-- Write a clear, engaging 6–8 line description covering:
-  1. What the app is and the real-world problem it solves.
-  2. Who the target users are.
-  3. Core workflows (what a user can actually do end-to-end).
-  4. What makes the experience smooth, safe, or practical.
-  5. Whether it runs offline/locally or connects to a backend.
-  6. The overall design approach (e.g., accessible Material 3 UI). -->
-
-`<Line 1: Introduce the app and the problem it addresses.>`
-`<Line 2: Explain who the primary users are and how they benefit.>`
-`<Line 3: Describe the core end-to-end workflow.>`
-`<Line 4: Highlight key capabilities such as search, filtering, tracking, or alerts.>`
-`<Line 5: Explain data storage/persistence and offline support.>`
-`<Line 6: Mention the UI/UX design focus (accessibility, clarity, light/dark mode).>`
-`<Line 7: Note privacy, validation, or safety safeguards included.>`
-`<Line 8: Summarize the current scope (e.g., local demo vs. live multi-user backend).>`
+**SecondBrain Search** is an offline-first personal productivity application built with Flutter and Material 3. It helps users organize, index, preview, and search their local documents—even when they do not remember the exact file name. All file contents, extracted text, metadata, and semantic embeddings remain strictly on the device with no cloud uploads or external AI APIs.
 
 ---
 
-## Outcome
+## Key Features
 
-<!-- Summarize the concrete results achieved by this application in 3–5 lines or bullets. -->
-
-- **User Impact:** `<How the app simplifies, speeds up, or improves the target task.>`
-- **Functional Deliverable:** `<Fully working Flutter prototype with X screens, local persistence, and release APK.>`
-- **Quality & Reliability:** `<Verified with flutter analyze, unit/widget tests, and device/emulator testing.>`
+- **Home Dashboard:** Displays the app name, welcome message, search bar, indexed-file count, quick links, and recently opened files.
+- **Supported File Types:** Handles `PDF`, `TXT`, `DOC`, `DOCX`, and `Markdown` (`.md`) files, showing name, type, size, and modified date while clearly flagging unsupported files.
+- **On-Device File & Folder Selection:** Stores permitted local file and folder paths on the device via `SharedPreferences`.
+- **Local File Import Screen:** Includes a browse option, drag-and-drop styled dropzone, file preview, import progress indicator, and clear success/error messages.
+- **Local Text Extraction:** Extracts text locally from supported files and gracefully handles empty, damaged, password-protected, and unsupported files.
+- **On-Device Document Database:** Versioned local JSON database (`LocalIndexDatabase`) storing file details, extracted text, word count, and indexing status with safe error handling.
+- **Local Indexing & Re-indexing:** Deduplicates entries by normalized path, tracks per-file status (`indexed`, `pending`, `failed`, `skipped`), detects added/changed/renamed/deleted files, and supports manual re-indexing.
+- **Keyword, Natural-Language & Semantic Search:** Parses everyday-language queries (keywords, dates, file types), runs lightweight on-device feature-hashing embeddings with cosine similarity, and ranks results using hybrid scoring.
+- **Search Results & Combined Filters:** Highlights matching text, displays relevance scores and match reasons, and supports sorting and filtering by date, file type, folder, size, and category.
+- **Document Preview & Activity:** In-app selectable text reader with an option to open the original file, plus local persistence for recently opened files, favourites, and recent searches.
+- **Privacy & Settings:** Explains 100% on-device privacy clearly and provides controls for folders, auto-check indexing, local storage info, search history clearing, index rebuilding, and confirmed index reset (original files are never deleted).
 
 ---
 
@@ -42,58 +33,21 @@
 
 | Category | Technology / Tool |
 |---|---|
-| **Framework & Language** | Flutter, Dart |
-| **UI & Design** | Material 3 (`ThemeData`, light/dark themes, responsive layout) |
-| **State Management** | `<e.g., Provider / Riverpod / ChangeNotifier>` |
-| **Local Storage / DB** | `<e.g., SQLite (sqflite) / SharedPreferences / Hive>` |
-| **Media & Device APIs** | `<e.g., image_picker, path_provider, notifications, location>` |
-| **Testing & Quality** | `flutter_test`, `flutter analyze` |
+| **Framework & Language** | Flutter, Dart (`^3.14.3`) |
+| **UI & Design** | Material 3 (`material_ui: ^1.14.0`), responsive `AppTokens` & light/dark themes |
+| **Local Storage** | `shared_preferences: ^2.5.3` (on-device metadata, database, preferences) |
+| **Search & Indexing** | Pure-Dart local text extraction, `NaturalQueryParser`, `LocalSemanticSearch`, `HybridSearchService` |
+| **Testing & Quality** | `flutter_test`, `flutter_lints: ^6.0.0` |
 | **Version Control** | Git, GitHub (`commit-progression-changelog-builder` workflow) |
 
 ---
 
-## Key Features
+## Privacy & Security
 
-- **<Feature 1 Name>:** `<1–2 line explanation of what it does and why it matters.>`
-- **<Feature 2 Name>:** `<1–2 line explanation.>`
-- **<Feature 3 Name>:** `<1–2 line explanation.>`
-- **<Feature 4 Name>:** `<1–2 line explanation.>`
-- **<Feature 5 Name>:** `<1–2 line explanation.>`
-- **<Feature 6 Name>:** `<1–2 line explanation.>`
-
----
-
-## Screenshots
-
-<!-- Replace or add screenshots saved inside assets/screenshots/ -->
-
-| App Shell | `<Screen 2>` | `<Screen 3>` |
-| :---: | :---: | :---: |
-| ![App Shell](assets/screenshots/01-app-shell.png) | `<!-- assets/screenshots/02-...png -->` | `<!-- assets/screenshots/03-...png -->` |
-
----
-
-## App Icon (Optional)
-
-To set a custom Android app icon:
-1. Upload a square PNG image to `assets/icon.png` (recommended `1024×1024`).
-2. Run inside `Source-Code/`:
-   ```bash
-   flutter pub get
-   dart run flutter_launcher_icons
-   ```
-3. Rebuild the app/APK.
-
-> **No image?** Just leave it — if `assets/icon.png` isn't added, the default Flutter icon stays as-is and nothing breaks.
-
----
-
-## Latest Release & APK
-
-- **Version:** `v1.0.0`
-- **Build Command:** `flutter build apk --release`
-- **APK File:** [`apk/`](apk/) → `apk/<AppName>.apk`
-- **Changelog Entry:** See the top section of [CHANGELOG.md](CHANGELOG.md) for the latest release notes and commit progression.
+- **100% On-Device:** File contents, extracted text, metadata, and semantic embeddings are created and stored locally on the device.
+- **No Cloud Uploads:** Zero documents or extracted text are transmitted to remote servers.
+- **No External AI APIs:** Semantic matching runs locally using deterministic feature-hashing embeddings.
+- **Original Files Protected:** Rebuilding or clearing the local index only affects app-stored index records and never deletes original user files.
 
 ---
 
@@ -101,37 +55,68 @@ To set a custom Android app icon:
 
 ```text
 .
-├── Source-Code/        # Flutter application (lib/, android/, web/, test/, pubspec.yaml)
-├── apk/                # Compiled release APK build output
-├── assets/
-│   └── screenshots/    # App screenshots embedded in README & documentation
+├── Source-Code/
+│   ├── lib/
+│   │   ├── core/app_config.dart
+│   │   ├── models/
+│   │   │   ├── indexed_file.dart
+│   │   │   └── search_filter_options.dart
+│   │   ├── screens/
+│   │   │   ├── all_files_screen.dart
+│   │   │   ├── dashboard_screen.dart
+│   │   │   ├── document_preview_screen.dart
+│   │   │   ├── folders_screen.dart
+│   │   │   ├── import_files_screen.dart
+│   │   │   ├── search_files_screen.dart
+│   │   │   ├── search_results_screen.dart
+│   │   │   └── settings_screen.dart
+│   │   ├── services/
+│   │   │   ├── device_file_service.dart
+│   │   │   ├── folder_sync_service.dart
+│   │   │   ├── hybrid_search_service.dart
+│   │   │   ├── indexing_service.dart
+│   │   │   ├── local_index_database.dart
+│   │   │   ├── local_semantic_search.dart
+│   │   │   ├── natural_query_parser.dart
+│   │   │   ├── text_extraction_service.dart
+│   │   │   └── user_activity_service.dart
+│   │   ├── theme/
+│   │   │   ├── app_theme.dart
+│   │   │   └── app_tokens.dart
+│   │   └── widgets/
+│   │       └── responsive_container.dart
+│   └── test/
+│       ├── secondbrain_test.dart
+│       └── widget_test.dart
+├── apk/                # Compiled release APK/AAB output directory
+├── assets/screenshots/ # App screenshots
 ├── .agents/            # Commit progression changelog builder skill
-├── setup/              # Setup scripts (setup.ps1, setup.sh) & workflow instructions
-├── CHANGELOG.md        # Two-commit progression log & release history
-└── README.md           # Project overview & latest release documentation
+├── setup/              # Setup scripts & session keylogger utilities
+├── CHANGELOG.md        # Two-commit progression history
+└── README.md           # Project overview & setup guide
 ```
 
 ---
 
-## Getting Started (How to Run)
+## Getting Started (Setup & Usage)
 
 ### Prerequisites
-- Flutter SDK (latest stable)
-- Android Studio / Android SDK & JDK (for Android builds)
+- Flutter SDK (latest stable, Dart `^3.14.3`)
+- Android Studio / Android SDK (for Android builds)
 - Git
 
 ### Run Locally
 ```bash
-# 1. Clone the repository
-git clone <your-repo-url>
-cd <repo-folder>
-
-# 2. Install Flutter dependencies
 cd Source-Code
 flutter pub get
-
-# 3. Run the app
 flutter run
+```
+
+### Run Tests & Static Analysis
+```bash
+cd Source-Code
+flutter analyze
+flutter test
 ```
 
 ### Build Release APK
@@ -139,25 +124,6 @@ flutter run
 cd Source-Code
 flutter build apk --release
 ```
-Copy the generated APK from `Source-Code/build/app/outputs/flutter-apk/app-release.apk` into `apk/<AppName>.apk`.
-
----
-
-## Testing & Verification
-
-| Check | Command | Result |
-|---|---|---|
-| Static Analysis | `flutter analyze` | `<PASS / Notes>` |
-| Unit & Widget Tests | `flutter test` | `<PASS / X tests passed>` |
-| Release Build | `flutter build apk --release` | `<PASS / File size>` |
-| Device / Emulator Test | `flutter run` | `<Device model & notes>` |
-
----
-
-## Limitations & Future Scope
-
-- **Current Limitations:** `<e.g., Local demo data only; no live cloud backend or push notifications yet.>`
-- **Future Enhancements:** `<e.g., Cloud sync, authentication, real-time notifications, analytics.>`
 
 ---
 
