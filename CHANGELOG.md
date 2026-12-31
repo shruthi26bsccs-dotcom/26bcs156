@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [5dbd4fc] - 2026-12-31 12:56:02 IST
+
+- **Progression**: `2c56851` --> `fee14e4` --> `5dbd4fc`
+- **Old Commit Hash**: `2c56851`
+- **New Commit Hash**: `5dbd4fc`
+- **Timestamp (IST)**: `2026-12-31 12:56:02 IST`
+- **Commit Message**: `app configuration`
+
+### Progression Summary
+Configured the app name to `SecondBrain Search` and category to `Personal Productivity` across Android, Web, and Flutter app files.
+Added `Source-Code/lib/core/app_config.dart` with central `AppConfig` constants (`appName`, `appCategory`, `appTagline`).
+Updated `AndroidManifest.xml`, `web/index.html`, `web/manifest.json`, `lib/app.dart`, and `pubspec.yaml` description while keeping template dependencies unchanged.
+
+### Keylogger Report
+The newest log file is `setup/keylogger/Windows/logs/2026-12-31__12-26-39.log` (1489 bytes, last updated at 12:56:02 PM IST).
+It captures the current Windows session activity leading up to the app configuration commit.
+The staged diff includes 3 lines of updates from that log file alongside the 6 app configuration files.
+No extra packages or unrelated template settings were modified.
+
+---
+
 ## [2c56851] - 2026-12-31 12:51:10 IST
 
 - **Progression**: `0ef1b54` --> `03ea46c` --> `2c56851`
