@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [a1769bd] - 2026-12-31 14:58:51 IST
+
+- **Progression**: `1c45b33` --> `7776733` --> `a1769bd`
+- **Old Commit Hash**: `1c45b33`
+- **New Commit Hash**: `a1769bd`
+- **Timestamp (IST)**: `2026-12-31 14:58:51 IST`
+- **Commit Message**: `Import screen`
+
+### Progression Summary
+Added `Source-Code/lib/screens/import_files_screen.dart` with a browse option and drag-and-drop styled dropzone card.
+Included a file preview card showing file name, detected type, path, and validation status for PDF, TXT, DOC, DOCX, and Markdown files.
+Added a local import progress bar (`LinearProgressIndicator`) and clear success/error banners backed by `DeviceFileService`.
+
+### Keylogger Report
+The newest log file is `setup/keylogger/Windows/logs/2026-12-31__14-53-11.log` (422 bytes, last updated at 2:58:48 PM IST).
+It captures the current Windows session activity leading up to the Import screen commit.
+The staged diff includes 2 new lines from that log file alongside the new import screen (321 insertions total).
+All template dependencies remain unchanged.
+
+---
+
 ## [1c45b33] - 2026-12-31 14:56:05 IST
 
 - **Progression**: `7461db9` --> `0c1501e` --> `1c45b33`
