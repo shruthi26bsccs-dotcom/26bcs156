@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [c60f4dc] - 2026-12-31 15:07:10 IST
+
+- **Progression**: `41e6127` --> `8f9cf7c` --> `c60f4dc`
+- **Old Commit Hash**: `41e6127`
+- **New Commit Hash**: `c60f4dc`
+- **Timestamp (IST)**: `2026-12-31 15:07:10 IST`
+- **Commit Message**: `index files`
+
+### Progression Summary
+Staged and committed `Source-Code/lib/services/local_index_database.dart` implementing the on-device document database with schema setup and error handling.
+In the working tree, `Source-Code/lib/services/indexing_service.dart` was created to orchestrate local indexing with deduplication and per-file status tracking.
+All template dependencies remain unchanged.
+
+### Keylogger Report
+The newest log file is `setup/keylogger/Windows/logs/2026-12-31__15-00-00.log` (979 bytes, last updated at 3:07:10 PM IST).
+It captures the current Windows session activity leading up to the index files commit.
+The staged diff includes 2 new lines from that log file alongside `local_index_database.dart` (235 insertions total).
+The newly created `indexing_service.dart` remains untracked in the working tree for a future commit if desired.
+
+---
+
 ## [41e6127] - 2026-12-31 15:05:04 IST
 
 - **Progression**: `0c72c84` --> `f1a05df` --> `41e6127`
