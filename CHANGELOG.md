@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [e9ef480] - 2026-12-31 15:17:11 IST
+
+- **Progression**: `221b821` --> `67c7241` --> `e9ef480`
+- **Old Commit Hash**: `221b821`
+- **New Commit Hash**: `e9ef480`
+- **Timestamp (IST)**: `2026-12-31 15:17:11 IST`
+- **Commit Message**: `Search results`
+
+### Progression Summary
+Staged and committed `Source-Code/lib/services/hybrid_search_service.dart` combining keyword search, file details, natural-language parsing, and on-device semantic similarity.
+In the working tree, `Source-Code/lib/screens/search_results_screen.dart` was created to display relevance percentages, match reasons, highlighted terms, sorting, and filtering.
+All template dependencies remain unchanged.
+
+### Keylogger Report
+The newest log file is `setup/keylogger/Windows/logs/2026-12-31__15-00-00.log` (1654 bytes, last updated at 3:17:10 PM IST).
+It captures the current Windows session activity leading up to the Search results commit.
+The staged diff includes 2 new lines from that log file alongside `hybrid_search_service.dart` (141 insertions total).
+The newly created `search_results_screen.dart` remains untracked in the working tree for a future commit if desired.
+
+---
+
 ## [221b821] - 2026-12-31 15:15:04 IST
 
 - **Progression**: `2aa1c91` --> `10611a2` --> `221b821`
