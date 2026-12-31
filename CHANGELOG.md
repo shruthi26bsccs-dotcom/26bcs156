@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [c269e1f] - 2026-12-31 15:30:26 IST
+
+- **Progression**: `cfc9790` --> `a9b1800` --> `c269e1f`
+- **Old Commit Hash**: `cfc9790`
+- **New Commit Hash**: `c269e1f`
+- **Timestamp (IST)**: `2026-12-31 15:30:26 IST`
+- **Commit Message**: `Privacy and security`
+
+### Progression Summary
+Added `Source-Code/lib/screens/settings_screen.dart` explaining SecondBrain Search's 100% on-device privacy guarantees.
+Included privacy cards for no cloud uploads, local embeddings only, and keeping original files untouched.
+Added local data management controls to clear recent search history and reset the local index safely with confirmation.
+
+### Keylogger Report
+The newest log file is `setup/keylogger/Windows/logs/2026-12-31__15-00-00.log` (2126 bytes, last updated at 3:30:26 PM IST).
+It captures the current Windows session activity leading up to the Privacy and security commit.
+The staged diff includes 1 insertion and 1 deletion from that log file alongside `settings_screen.dart` (206 insertions, 1 deletion total).
+All template dependencies remain unchanged.
+
+---
+
 ## [cfc9790] - 2026-12-31 15:28:06 IST
 
 - **Progression**: `01993de` --> `f97661e` --> `cfc9790`
