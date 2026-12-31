@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [7461db9] - 2026-12-31 14:53:38 IST
+
+- **Progression**: `7cd4d7a` --> `cf07f12` --> `7461db9`
+- **Old Commit Hash**: `7cd4d7a`
+- **New Commit Hash**: `7461db9`
+- **Timestamp (IST)**: `2026-12-31 14:53:38 IST`
+- **Commit Message**: `File type support`
+
+### Progression Summary
+Added `Source-Code/lib/models/indexed_file.dart` with `SupportedFileTypes` supporting PDF, TXT, DOC, DOCX, and Markdown files alongside clear unsupported file classification.
+Added `search_files_screen.dart`, `all_files_screen.dart`, and `folders_screen.dart` displaying file name, type, size, modified date, and error handling for unsupported files.
+Included sorting (Name, Type, Modified Date) and type filter chips across the file views.
+
+### Keylogger Report
+The staged log file `setup/keylogger/Windows/logs/2026-12-31__13-00-00.log` includes 17 new lines (2286 bytes, updated at 1:26:13 PM IST).
+A newer session log `2026-12-31__14-53-11.log` (30 bytes) is also present in the logs folder.
+The staged diff combines the keylogger update with the 4 new SecondBrain Search model and screen files (574 insertions total).
+All template dependencies remain unchanged.
+
+---
+
 ## [7cd4d7a] - 2026-12-31 13:24:03 IST
 
 - **Progression**: `929ef7c` --> `df98dc0` --> `7cd4d7a`
