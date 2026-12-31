@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [1c68f99] - 2026-12-31 15:37:22 IST
+
+- **Progression**: `4684db9` --> `6b0916b` --> `1c68f99`
+- **Old Commit Hash**: `4684db9`
+- **New Commit Hash**: `1c68f99`
+- **Timestamp (IST)**: `2026-12-31 15:37:22 IST`
+- **Commit Message**: `Final polish and documentation`
+
+### Progression Summary
+Updated `README.md` with complete SecondBrain Search documentation covering features, technology used, privacy guarantees, project structure, and setup/usage commands.
+Kept the existing college template dependencies and settings unchanged.
+Recorded the final documentation and polish checkpoint for the SecondBrain Search prototype.
+
+### Keylogger Report
+The newest log file is `setup/keylogger/Windows/logs/2026-12-31__15-00-00.log` (2448 bytes, last updated at 3:37:21 PM IST).
+It captures the current Windows session activity leading up to the Final polish and documentation commit.
+The staged diff includes 2 new lines from that log file alongside the updated `README.md` (78 insertions, 110 deletions).
+All changes stay strictly within the SecondBrain Search feature scope.
+
+---
+
 ## [4684db9] - 2026-12-31 15:35:27 IST
 
 - **Progression**: `7ab95bd` --> `7737946` --> `4684db9`
