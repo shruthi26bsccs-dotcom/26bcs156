@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [cfc9790] - 2026-12-31 15:28:06 IST
+
+- **Progression**: `01993de` --> `f97661e` --> `cfc9790`
+- **Old Commit Hash**: `01993de`
+- **New Commit Hash**: `cfc9790`
+- **Timestamp (IST)**: `2026-12-31 15:28:06 IST`
+- **Commit Message**: `Re-index files`
+
+### Progression Summary
+Added `Source-Code/lib/services/folder_sync_service.dart` to detect added, changed, renamed, and deleted files in permitted folders with a manual re-index option.
+Committed `Source-Code/lib/services/user_activity_service.dart` for persisting recently opened files, favourites, and recent searches locally.
+All template dependencies remain unchanged.
+
+### Keylogger Report
+The newest log file is `setup/keylogger/Windows/logs/2026-12-31__15-00-00.log` (1907 bytes, last updated at 3:27:21 PM IST).
+It captures the current Windows session activity leading up to the Re-index files commit.
+The staged diff includes 4 new lines from that log file alongside `folder_sync_service.dart` and `user_activity_service.dart` (259 insertions total).
+All changes stay strictly within the SecondBrain Search feature scope.
+
+---
+
 ## [01993de] - 2026-12-31 15:24:13 IST
 
 - **Progression**: `fbd01f0` --> `ae8171c` --> `01993de`
