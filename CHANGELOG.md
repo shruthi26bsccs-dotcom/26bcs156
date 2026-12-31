@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [1c45b33] - 2026-12-31 14:56:05 IST
+
+- **Progression**: `7461db9` --> `0c1501e` --> `1c45b33`
+- **Old Commit Hash**: `7461db9`
+- **New Commit Hash**: `1c45b33`
+- **Timestamp (IST)**: `2026-12-31 14:56:05 IST`
+- **Commit Message**: `Choose local files`
+
+### Progression Summary
+Added `Source-Code/lib/services/device_file_service.dart` to persist user-selected local files and folders on-device using `SharedPreferences`.
+Updated `Source-Code/lib/screens/folders_screen.dart` with an on-device privacy notice banner, Choose Folder / Choose File dialogs, and removal controls.
+Validated selected file extensions against `SupportedFileTypes` and highlighted unsupported files clearly without uploading data.
+
+### Keylogger Report
+Two keylogger log files were staged: `setup/keylogger/Windows/logs/2026-12-31__13-00-00.log` (3 new lines) and `2026-12-31__14-53-11.log` (2 new lines, 213 bytes).
+They capture the Windows session activity leading up to the Choose local files commit.
+The staged diff combines those log updates with the new local file selection service and updated folders screen (309 insertions, 5 deletions).
+All template dependencies remain unchanged.
+
+---
+
 ## [7461db9] - 2026-12-31 14:53:38 IST
 
 - **Progression**: `7cd4d7a` --> `cf07f12` --> `7461db9`
